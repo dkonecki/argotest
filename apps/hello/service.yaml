@@ -1,0 +1,14 @@
+# A Service gives the Pods above one stable address inside the cluster.
+# ClusterIP means "reachable from inside the cluster only", so nothing is
+# published to the internet by this file.
+apiVersion: v1
+kind: Service
+metadata:
+  name: hello
+spec:
+  type: ClusterIP
+  selector:
+    app: hello # sends traffic to any Pod carrying this label
+  ports:
+    - port: 80
+      targetPort: 80

@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hello
+  namespace: argocd # Applications live in the argocd namespace
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/dkonecki/argotest.git
+    targetRevision: main # which branch to track
+    path: apps/hello # which folder in the repo to apply
+  destination:
+    server: https://kubernetes.default.svc # this same cluster
+    namespace: default # where the manifests land
+  # No syncPolicy yet. This first one syncs only when we tell it to.

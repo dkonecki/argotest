@@ -1,0 +1,30 @@
+# A Deployment says "keep N copies of this container running, forever."
+# Argo CD's job is to make sure this file and the cluster always agree.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello
+  labels:
+    app: hello
+spec:
+  replicas: 2 # change this number, push, and watch Argo CD notice
+  selector:
+    matchLabels:
+      app: hello # which Pods this Deployment owns
+  template:
+    metadata:
+      labels:
+        app: hello # must match the selector above, or nothing happens
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27
+          ports:
+            - containerPort: 80
+          resources:
+            # Small box, so be explicit about what this is allowed to eat.
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 64Mi
