@@ -7,7 +7,7 @@ metadata:
   labels:
     app: hello
 spec:
-  replicas: 2 # change this number, push, and watch Argo CD notice
+  replicas: 3 # change this number, push, and watch Argo CD notice
   selector:
     matchLabels:
       app: hello # which Pods this Deployment owns
