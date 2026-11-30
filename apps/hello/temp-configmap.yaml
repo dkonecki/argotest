@@ -1,6 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: hello-temp
-data:
-  note: 'delete this file from git and prune should remove the object'
